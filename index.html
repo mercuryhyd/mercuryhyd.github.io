@@ -83,6 +83,8 @@
     .tarjeta h3 { font-size: 1.1rem; }
     .tarjeta p { color: var(--muted); font-size: 0.95rem; flex: 1; }
     .tarjeta .tags { font-size: 0.8rem; color: var(--muted); }
+    .proximamente { max-width: 560px; border-style: dashed; }
+    .proximamente:hover { transform: none; }
     .tarjeta .enlaces { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
 
     /* Contacto */
@@ -115,7 +117,7 @@
       <h1>Tomás Fernández Blanco</h1>
       <p>Estudiante de programación orientado a <strong>product engineering</strong>: me interesa construir productos de principio a fin, desde la idea hasta el código que usan las personas.</p>
       <div class="botones">
-        <a href="#proyectos" class="btn principal">Ver proyectos</a>
+        <a href="#sobre-mi" class="btn principal">Conóceme</a>
         <a href="#contacto" class="btn">Contactar</a>
       </div>
     </div>
@@ -139,25 +141,10 @@
   <section id="proyectos">
     <div class="container">
       <h2>Proyectos</h2>
-      <div class="proyectos">
-        <article class="tarjeta">
-          <h3>Proyecto 1</h3>
-          <p>Descripción breve: qué es, qué problema resuelve y qué hiciste tú.</p>
-          <div class="tags">HTML · CSS · JavaScript</div>
-          <div class="enlaces"><a href="#">Ver demo →</a><a href="https://github.com/mercuryhyd">Código</a></div>
-        </article>
-        <article class="tarjeta">
-          <h3>Proyecto 2</h3>
-          <p>Descripción breve: qué es, qué problema resuelve y qué hiciste tú.</p>
-          <div class="tags">Tecnología · Tecnología</div>
-          <div class="enlaces"><a href="#">Ver demo →</a><a href="https://github.com/mercuryhyd">Código</a></div>
-        </article>
-        <article class="tarjeta">
-          <h3>Proyecto 3</h3>
-          <p>Descripción breve: qué es, qué problema resuelve y qué hiciste tú.</p>
-          <div class="tags">Tecnología · Tecnología</div>
-          <div class="enlaces"><a href="#">Ver demo →</a><a href="https://github.com/mercuryhyd">Código</a></div>
-        </article>
+      <div class="tarjeta proximamente">
+        <h3>🚧 Próximamente</h3>
+        <p>Estoy empezando y aquí irán apareciendo los proyectos que construya mientras aprendo. Mientras tanto, puedes seguir mi progreso en GitHub.</p>
+        <div class="enlaces"><a href="https://github.com/mercuryhyd">Ver mi GitHub →</a></div>
       </div>
     </div>
   </section>
