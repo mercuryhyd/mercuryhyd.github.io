@@ -44,9 +44,9 @@
       border-bottom: 1px solid var(--border);
     }
     nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-    nav .logo { font-weight: 700; color: var(--text); }
+    nav .logo { font-weight: 700; color: var(--text); white-space: nowrap; }
     nav ul { display: flex; gap: 24px; list-style: none; }
-    nav ul a { color: var(--muted); font-size: 0.95rem; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; white-space: nowrap; }
     nav ul a:hover { color: var(--text); text-decoration: none; }
 
     /* Portada */
@@ -91,6 +91,7 @@
 
     @media (max-width: 560px) {
       nav ul { gap: 14px; }
+      nav .apellidos { display: none; }
       header.hero { padding: 64px 0 48px; }
     }
   </style>
@@ -99,7 +100,7 @@
 
   <nav>
     <div class="container">
-      <a href="#" class="logo">Tomás Fernández Blanco</a>
+      <a href="#" class="logo">Tomás<span class="apellidos"> Fernández Blanco</span></a>
       <ul>
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
