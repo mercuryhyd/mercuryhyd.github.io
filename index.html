@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tomás Fernández Blanco · Portfolio</title>
-  <meta name="description" content="Portfolio de Tomás Fernández Blanco, estudiante de programación orientado a product engineering">
+  <meta name="description" content="Portfolio de Tomás Fernández Blanco, técnico en Sistemas Microinformáticos y Redes y estudiante de programación orientado a product engineering">
   <style>
     :root {
       --bg: #fafaf9;
@@ -72,6 +72,12 @@
       background: var(--surface); border: 1px solid var(--border);
     }
 
+    .trayectoria { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin: 32px 0 28px; }
+    .bloque { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .bloque h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 10px; }
+    .bloque .titulo { font-weight: 600; margin: 0; color: var(--text); }
+    .bloque .lugar { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
+
     /* Proyectos */
     .proyectos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
     .tarjeta {
@@ -115,9 +121,9 @@
     <div class="container">
       <p class="saludo">Hola, soy</p>
       <h1>Tomás Fernández Blanco</h1>
-      <p>Estudiante de programación orientado a <strong>product engineering</strong>: me interesa construir productos de principio a fin, desde la idea hasta el código que usan las personas.</p>
+      <p>Técnico en <strong>Sistemas Microinformáticos y Redes</strong> y estudiante de programación orientado a <strong>product engineering</strong>: me interesa construir productos de principio a fin, desde la idea hasta el código que usan las personas.</p>
       <div class="botones">
-        <a href="#sobre-mi" class="btn principal">Conóceme</a>
+        <a href="cv.pdf" class="btn principal" download="CV_Tomas_Fernandez_Blanco.pdf">Descargar CV</a>
         <a href="#contacto" class="btn">Contactar</a>
       </div>
     </div>
@@ -126,14 +132,35 @@
   <section id="sobre-mi" class="sobre-mi">
     <div class="container">
       <h2>Sobre mí</h2>
-      <p>Estoy estudiando programación con el foco puesto en product engineering: no solo escribir código, sino entender qué problema resuelve un producto, para quién es y cómo mejorarlo.</p>
-      <p>En este portfolio comparto los proyectos en los que voy trabajando mientras aprendo. Siempre estoy abierto a colaborar y a conocer gente del sector.</p>
+      <p>Tengo el Grado Medio en Sistemas Microinformáticos y Redes, con conocimientos de Windows y Linux, hardware, mantenimiento de equipos y redes. Ahora estudio programación con el foco puesto en product engineering: no solo escribir código, sino entender qué problema resuelve un producto, para quién es y cómo mejorarlo.</p>
+      <p>Me considero una persona responsable, proactiva y con capacidad de aprendizaje. Tengo disponibilidad total y muchas ganas de seguir desarrollándome en el sector.</p>
+
+      <div class="trayectoria">
+        <div class="bloque">
+          <h3>Formación</h3>
+          <p class="titulo">Grado Medio en Sistemas Microinformáticos y Redes</p>
+          <p class="lugar">IES San Juan de la Cruz</p>
+        </div>
+        <div class="bloque">
+          <h3>Experiencia</h3>
+          <p class="titulo">Prácticas en empresa · Tecoen</p>
+          <p class="lugar">Soporte de sistemas informáticos, equipos Windows, hardware y mantenimiento básico.</p>
+        </div>
+        <div class="bloque">
+          <h3>Idiomas</h3>
+          <p class="titulo">Español</p><p class="lugar">Nativo</p>
+          <p class="titulo">Inglés</p><p class="lugar">Nivel alto</p>
+        </div>
+      </div>
+
       <div class="habilidades">
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>Git y GitHub</span>
-        <span>Desarrollo de producto</span>
+        <span>Windows</span>
+        <span>Linux</span>
+        <span>Hardware y mantenimiento</span>
+        <span>Redes informáticas</span>
+        <span>Ofimática</span>
+        <span>Trabajo en equipo</span>
+        <span>Aprendizaje rápido</span>
       </div>
     </div>
   </section>
@@ -155,6 +182,7 @@
       <p>¿Quieres trabajar conmigo o simplemente saludar? Escríbeme y te respondo lo antes posible.</p>
       <div class="botones">
         <a href="mailto:mercuryferbla@gmail.com" class="btn principal">Enviar email</a>
+        <a href="cv.pdf" class="btn" download="CV_Tomas_Fernandez_Blanco.pdf">Descargar CV</a>
         <a href="https://github.com/mercuryhyd" class="btn">GitHub</a>
         <a href="https://www.linkedin.com/in/tom%C3%A1s-fern%C3%A1ndez-blanco-aab673365" class="btn">LinkedIn</a>
       </div>
