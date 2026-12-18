@@ -1,27 +1,180 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Legajo · Documentales de historia</title>
-<style>
-  body{margin:0;background:#111317;color:#E9DEC6;font-family:Georgia,"Playfair Display",serif;line-height:1.6}
-  main{max-width:640px;margin:0 auto;padding:64px 24px}
-  h1{font-size:2.6rem;margin:0 0 8px;letter-spacing:.02em}
-  .sello{display:inline-block;border:3px solid #96201E;color:#96201E;border-radius:50%;width:56px;height:56px;
-         text-align:center;line-height:56px;font-size:2rem;font-weight:bold;margin-bottom:24px}
-  a{color:#E9DEC6}
-  .boton{display:inline-block;margin-top:24px;padding:12px 20px;background:#96201E;color:#E9DEC6;text-decoration:none;border-radius:4px}
-  footer{margin-top:48px;font-size:.9rem;opacity:.7}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomas · Portfolio</title>
+  <meta name="description" content="Portfolio de Tomas, estudiante de programación orientado a product engineering">
+  <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c0a09;
+        --surface: #1c1917;
+        --text: #f5f5f4;
+        --muted: #a8a29e;
+        --border: #292524;
+        --accent: #60a5fa;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navegación */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    nav .logo { font-weight: 700; color: var(--text); }
+    nav ul { display: flex; gap: 24px; list-style: none; }
+    nav ul a { color: var(--muted); font-size: 0.95rem; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Portada */
+    header.hero { padding: 96px 0 72px; }
+    .hero .saludo { color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); line-height: 1.1; margin-bottom: 16px; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 600px; margin-bottom: 32px; }
+    .botones { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 8px; font-weight: 600;
+      border: 1px solid var(--border); color: var(--text);
+    }
+    .btn.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn:hover { text-decoration: none; opacity: 0.9; }
+
+    /* Secciones */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    section h2 { font-size: 1.6rem; margin-bottom: 24px; }
+    .sobre-mi p { color: var(--muted); margin-bottom: 16px; max-width: 680px; }
+    .habilidades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .habilidades span {
+      padding: 6px 14px; border-radius: 999px; font-size: 0.9rem;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
+    /* Proyectos */
+    .proyectos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .tarjeta {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px; display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .tarjeta:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .tarjeta h3 { font-size: 1.1rem; }
+    .tarjeta p { color: var(--muted); font-size: 0.95rem; flex: 1; }
+    .tarjeta .tags { font-size: 0.8rem; color: var(--muted); }
+    .tarjeta .enlaces { display: flex; gap: 16px; font-size: 0.9rem; font-weight: 600; }
+
+    /* Contacto */
+    .contacto p { color: var(--muted); margin-bottom: 24px; max-width: 560px; }
+    footer { padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 560px) {
+      nav ul { gap: 14px; }
+      header.hero { padding: 64px 0 48px; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <div class="sello">L</div>
-  <h1>El Legajo</h1>
-  <p>Cada vídeo abre un legajo: un caso real, un desastre o un misterio de la historia de España y Latinoamérica, contado con calma, con fuentes y con respeto por quienes lo vivieron.</p>
-  <a class="boton" href="https://www.youtube.com/@ElLegajo_xx">Ver el canal en YouTube</a>
-  <footer><a href="privacidad.html">Política de privacidad</a></footer>
-</main>
+
+  <nav>
+    <div class="container">
+      <a href="#" class="logo">Tomas</a>
+      <ul>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <p class="saludo">Hola, soy</p>
+      <h1>Tomas</h1>
+      <p>Estudiante de programación orientado a <strong>product engineering</strong>: me interesa construir productos de principio a fin, desde la idea hasta el código que usan las personas.</p>
+      <div class="botones">
+        <a href="#proyectos" class="btn principal">Ver proyectos</a>
+        <a href="#contacto" class="btn">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="sobre-mi" class="sobre-mi">
+    <div class="container">
+      <h2>Sobre mí</h2>
+      <p>Estoy estudiando programación con el foco puesto en product engineering: no solo escribir código, sino entender qué problema resuelve un producto, para quién es y cómo mejorarlo.</p>
+      <p>En este portfolio comparto los proyectos en los que voy trabajando mientras aprendo. Siempre estoy abierto a colaborar y a conocer gente del sector.</p>
+      <div class="habilidades">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Git y GitHub</span>
+        <span>Desarrollo de producto</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="container">
+      <h2>Proyectos</h2>
+      <div class="proyectos">
+        <article class="tarjeta">
+          <h3>Proyecto 1</h3>
+          <p>Descripción breve: qué es, qué problema resuelve y qué hiciste tú.</p>
+          <div class="tags">HTML · CSS · JavaScript</div>
+          <div class="enlaces"><a href="#">Ver demo →</a><a href="https://github.com/mercuryhyd">Código</a></div>
+        </article>
+        <article class="tarjeta">
+          <h3>Proyecto 2</h3>
+          <p>Descripción breve: qué es, qué problema resuelve y qué hiciste tú.</p>
+          <div class="tags">Tecnología · Tecnología</div>
+          <div class="enlaces"><a href="#">Ver demo →</a><a href="https://github.com/mercuryhyd">Código</a></div>
+        </article>
+        <article class="tarjeta">
+          <h3>Proyecto 3</h3>
+          <p>Descripción breve: qué es, qué problema resuelve y qué hiciste tú.</p>
+          <div class="tags">Tecnología · Tecnología</div>
+          <div class="enlaces"><a href="#">Ver demo →</a><a href="https://github.com/mercuryhyd">Código</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p>¿Quieres trabajar conmigo o simplemente saludar? Escríbeme y te respondo lo antes posible.</p>
+      <div class="botones">
+        <a href="mailto:mercuryferbla@gmail.com" class="btn principal">Enviar email</a>
+        <a href="https://github.com/mercuryhyd" class="btn">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 Tomas · Hecho con GitHub Pages</div>
+  </footer>
+
 </body>
 </html>
